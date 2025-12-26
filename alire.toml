@@ -1,0 +1,30 @@
+name = "pairterm"
+description = "Pair-terminaling: live terminal pane with agent control pane"
+version = "0.1.0-dev"
+authors = ["PairTerm Contributors"]
+licenses = "GPL-3.0-or-later"
+
+[[executables]]
+name = "pairterm"
+
+[[executables]]
+name = "pairtermctl"
+
+[build-switches]
+"*".ada_version = ["Ada_2022"]
+"*".style_checks = ["-gnatyaAbCdefhiIklnOprstux"]
+
+[[depends-on]]
+malef = "~0.4.0"
+
+[[depends-on]]
+gnat_native = ">=13.2.0"
+
+[gpr-externals]
+BUILD_MODE = ["development", "release"]
+
+[gpr-set-externals]
+BUILD_MODE = "development"
+
+[[pins]]
+malef = { git = "https://github.com/agentc1/Malef.git", branch = "master" }

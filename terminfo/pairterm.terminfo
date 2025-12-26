@@ -1,0 +1,85 @@
+# PairTerm terminal description
+# This terminfo entry describes the capabilities that pairterm actually implements.
+#
+# To compile and install:
+#   tic -o ~/.terminfo terminfo/pairterm.terminfo
+#
+# Then set TERM=pairterm before running your application inside pairterm.
+# Note: pairterm defaults to TERM=xterm-256color for broader compatibility.
+
+pairterm|PairTerm terminal emulator,
+# Basic terminal characteristics
+	am,         # auto-margin (line wrap)
+	bce,        # background color erase
+	colors#256, # 256 colors
+	cols#80,    # default 80 columns
+	lines#24,   # default 24 lines
+	pairs#32767, # color pairs
+
+# Cursor movement
+	cub1=\E[D,   # cursor back 1
+	cud1=\E[B,   # cursor down 1
+	cuf1=\E[C,   # cursor forward 1
+	cuu1=\E[A,   # cursor up 1
+	home=\E[H,   # cursor home
+	cup=\E[%i%p1%d;%p2%dH, # cursor position
+
+# Cursor visibility
+	civis=\E[?25l, # cursor invisible
+	cnorm=\E[?25h, # cursor normal (visible)
+
+# Screen clearing
+	clear=\E[H\E[2J, # clear screen and home
+	ed=\E[J,    # clear to end of screen
+	el=\E[K,    # clear to end of line
+	el1=\E[1K,  # clear to beginning of line
+
+# Scrolling
+	ind=\E[S,   # scroll forward (text up)
+	ri=\E[T,    # scroll reverse (text down)
+	csr=\E[%i%p1%d;%p2%dr, # set scroll region
+
+# Insert/delete (basic support)
+	il1=\E[L,   # insert 1 line
+	dl1=\E[M,   # delete 1 line
+
+# Text attributes
+	blink=\E[5m,     # blinking
+	bold=\E[1m,      # bold
+	dim=\E[2m,       # dim
+	rev=\E[7m,       # reverse video
+	sgr0=\E[0m,      # reset attributes
+	smso=\E[7m,      # standout mode (reverse)
+	rmso=\E[27m,     # end standout
+	smul=\E[4m,      # underline mode
+	rmul=\E[24m,     # end underline
+	sitm=\E[3m,      # italic mode
+	ritm=\E[23m,     # end italic
+
+# Colors
+	op=\E[39;49m, # original pair (default colors)
+	setab=\E[48;5;%p1%dm, # set background (256-color)
+	setaf=\E[38;5;%p1%dm, # set foreground (256-color)
+
+# Alternate screen
+	smcup=\E[?1049h, # enter alternate screen
+	rmcup=\E[?1049l, # leave alternate screen
+
+# Cursor save/restore
+	sc=\E7,     # save cursor
+	rc=\E8,     # restore cursor
+
+# Bell
+	bel=^G,     # bell
+
+# Tab
+	ht=^I,      # horizontal tab
+
+# Key input (function keys not fully supported yet)
+	kbs=^H,     # backspace
+	kcud1=\E[B, # down arrow
+	kcuu1=\E[A, # up arrow
+	kcub1=\E[D, # left arrow
+	kcuf1=\E[C, # right arrow
+	khome=\E[H, # home
+	kend=\E[F,  # end
